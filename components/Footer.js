@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Logo from './Logo';
 import styles from './Footer.module.css';
 
 export default function Footer() {
@@ -6,9 +7,8 @@ export default function Footer() {
     <footer className={styles.footer}>
       <div className={`container ${styles.inner}`}>
         <div className={styles.brand}>
-          <Link href="/" className={styles.logo}>
-            <span aria-hidden>📄</span>
-            <span>Papiers Faciles</span>
+          <Link href="/" className={styles.logo} aria-label="Papiers Faciles — Accueil">
+            <Logo variant="compact" tone="dark" animated={false} />
           </Link>
           <p className={styles.tagline}>
             Comprenez vos documents administratifs en 30 secondes. Ne vous cassez plus la tête.

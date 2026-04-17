@@ -21,7 +21,7 @@ export default function FinalCTA() {
             <span>⚡</span><span>30 secondes. C'est tout ce qu'il faut.</span>
           </div>
           <h2 className={styles.title}>
-            Arrêtez de repousser.<br />Réglez ça maintenant.
+            Vos papiers,<br />enfin simples.
           </h2>
           <p className={styles.subtitle}>
             Inscrivez-vous. Les premiers inscrits auront 1 mois d'essai gratuit.

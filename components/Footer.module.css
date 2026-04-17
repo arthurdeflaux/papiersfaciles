@@ -19,10 +19,6 @@
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  color: var(--color-cream);
-  font-family: var(--font-serif-google), var(--font-serif);
-  font-size: 22px;
   margin-bottom: 16px;
 }
 

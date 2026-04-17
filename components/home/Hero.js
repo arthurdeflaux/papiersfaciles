@@ -2,6 +2,7 @@
 
 import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
+import Logo from '@/components/Logo';
 import styles from './Hero.module.css';
 
 const TITLE_LINES = [
@@ -31,13 +32,12 @@ export default function Hero() {
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy}>
           <motion.div
-            className="eyebrow"
+            className={styles.brandLogo}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
-            <span>⚡</span>
-            <span>30 secondes chrono</span>
+            <Logo variant="full" />
           </motion.div>
 
           <h1 className={styles.title} aria-label={TITLE_LINES.join(' ')}>
@@ -152,9 +152,18 @@ function DemoResult() {
       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       aria-label="Exemple d'analyse de document"
     >
+      <motion.div
+        className={styles.demoBanner}
+        initial={{ opacity: 0, y: -6 }}
+        animate={mounted ? { opacity: 1, y: 0 } : {}}
+        transition={{ delay: 0.1, duration: 0.5, ease: 'easeOut' }}
+      >
+        ⚡ Exemple de résultat — en vrai, c'est aussi simple que ça
+      </motion.div>
+
       <div className={styles.resultHeader}>
         <motion.span
-          className={styles.badgeCritical}
+          className={styles.badgeImportant}
           initial={{ scale: 0.5, opacity: 0 }}
           animate={mounted ? { scale: 1, opacity: 1 } : {}}
           transition={{ delay: 0.2, type: 'spring', stiffness: 400, damping: 18 }}
@@ -164,16 +173,16 @@ function DemoResult() {
             animate={{ scale: [1, 1.4, 1], opacity: [0.6, 0, 0.6] }}
             transition={{ duration: 2, repeat: Infinity }}
           />
-          🔴 Critique
+          🟠 Important
         </motion.span>
-        <Typewriter text="Mise en demeure" start={mounted} delay={600} className={styles.resultType} />
+        <Typewriter text="Déclaration trimestrielle CAF" start={mounted} delay={600} className={styles.resultType} />
       </div>
 
       <StreamText
         lines={[
-          'Ce courrier vous réclame le paiement d\'une facture impayée de 1 847 €.',
-          'Deux relances vous ont déjà été envoyées.',
-          'Vous avez 15 jours pour agir, sinon l\'entreprise pourra saisir la justice.',
+          'La CAF vous demande de déclarer vos revenus des 3 derniers mois.',
+          'C\'est rapide : vous avez juste besoin de vos bulletins de paie.',
+          'Vous avez jusqu\'au 25 mai pour le faire.',
         ]}
         start={mounted}
         startDelay={1500}
@@ -224,16 +233,16 @@ function DemoResult() {
 
 const ACTIONS = [
   {
-    label: 'Vérifier le montant et la date limite',
-    tags: ['📋 Étape par étape'],
+    label: 'Retrouver vos 3 derniers bulletins de paie',
+    tags: ['📋 On vous dit où chercher'],
   },
   {
-    label: 'Rassembler les justificatifs utiles',
-    tags: ['📎 Documents à fournir'],
+    label: 'Remplir le formulaire en ligne',
+    tags: ['✅ Cases à cocher expliquées'],
   },
   {
-    label: 'Envoyer une réponse ou demander un délai',
-    tags: ['✍️ Modèle de réponse'],
+    label: 'Valider et c\'est fini !',
+    tags: ['⚡ 2 minutes chrono'],
   },
 ];
 

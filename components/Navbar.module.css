@@ -28,19 +28,8 @@
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-family: var(--font-serif-google), var(--font-serif);
   color: var(--color-navy);
-  font-size: 22px;
-  letter-spacing: -0.02em;
 }
-
-.logoIcon {
-  font-size: 22px;
-  filter: drop-shadow(0 2px 4px rgba(26, 31, 58, 0.15));
-}
-
-.logoText { line-height: 1; }
 
 .nav {
   display: flex;

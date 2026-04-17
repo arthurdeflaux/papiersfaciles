@@ -28,7 +28,7 @@ export default function Pricing() {
         >
           <div className="eyebrow"><span>💶</span><span>Un prix juste</span></div>
           <h2 className={styles.title}>Moins cher qu'un café.</h2>
-          <p className={styles.subtitle}>Plus fiable qu'un inconnu sur Facebook.</p>
+          <p className={styles.subtitle}>Votre assistant papiers, pour le prix d'un café.</p>
         </motion.div>
 
         <motion.div

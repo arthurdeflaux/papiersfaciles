@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { usePathname } from 'next/navigation';
+import Logo from './Logo';
 import styles from './Navbar.module.css';
 
 const LINKS = [
@@ -44,8 +45,7 @@ export default function Navbar() {
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
       <div className={styles.inner}>
         <Link href="/" className={styles.logo} aria-label="Papiers Faciles — Accueil">
-          <span className={styles.logoIcon} aria-hidden>📄</span>
-          <span className={styles.logoText}>Papiers Faciles</span>
+          <Logo variant="compact" />
         </Link>
 
         <nav className={styles.nav} aria-label="Navigation principale">
