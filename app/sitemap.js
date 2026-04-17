@@ -11,6 +11,7 @@ const STATIC_ROUTES = [
 ];
 
 const GUIDE_ROUTES = [
+  '/guide',
   '/guide/comprendre-avis-imposition',
   '/guide/mise-en-demeure-que-faire',
   '/guide/remplir-declaration-caf',

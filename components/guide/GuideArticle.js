@@ -46,7 +46,7 @@ export default function GuideArticle({
         >
           <Link href="/">Accueil</Link>
           <span aria-hidden>›</span>
-          <Link href="/#guides">Guide</Link>
+          <Link href="/guide">Guide</Link>
           <span aria-hidden>›</span>
           <span className={styles.breadcrumbCurrent}>{title}</span>
         </motion.nav>
