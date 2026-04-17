@@ -1,0 +1,202 @@
+:root {
+  --color-navy: #1a1f3a;
+  --color-cream: #faf8f4;
+  --color-blue: #3b63f7;
+  --color-blue-dark: #2a4fe0;
+  --color-green: #22c55e;
+  --color-orange: #f59e0b;
+  --color-red: #ef4444;
+  --color-text: #2d3142;
+  --color-text-light: #6b7280;
+  --color-border: #e5e7eb;
+
+  --font-serif: 'DM Serif Display', ui-serif, Georgia, serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+
+  --shadow-sm: 0 1px 2px rgba(26, 31, 58, 0.06), 0 1px 3px rgba(26, 31, 58, 0.05);
+  --shadow-md: 0 4px 12px rgba(26, 31, 58, 0.08), 0 2px 4px rgba(26, 31, 58, 0.04);
+  --shadow-lg: 0 20px 40px -12px rgba(26, 31, 58, 0.18), 0 8px 20px -8px rgba(26, 31, 58, 0.10);
+  --shadow-xl: 0 30px 60px -20px rgba(26, 31, 58, 0.28), 0 15px 30px -12px rgba(26, 31, 58, 0.15);
+
+  --container: 1200px;
+  --container-narrow: 900px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  padding: 0;
+  margin: 0;
+  background: var(--color-cream);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+img, svg {
+  max-width: 100%;
+  display: block;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0;
+  color: var(--color-navy);
+}
+
+p {
+  margin: 0;
+}
+
+::selection {
+  background: var(--color-blue);
+  color: white;
+}
+
+.container {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.container-narrow {
+  max-width: var(--container-narrow);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 26px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  transition: transform 0.15s var(--ease-out), box-shadow 0.2s var(--ease-out), background 0.15s var(--ease-out);
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--color-blue);
+  color: white;
+  box-shadow: 0 4px 14px rgba(59, 99, 247, 0.30);
+}
+
+.btn-primary:hover {
+  background: var(--color-blue-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(59, 99, 247, 0.42);
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--color-navy);
+  border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-navy);
+}
+
+.btn-ghost:hover {
+  background: rgba(26, 31, 58, 0.06);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(59, 99, 247, 0.10);
+  color: var(--color-blue);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.section {
+  padding-block: 96px;
+}
+
+@media (max-width: 760px) {
+  .section { padding-block: 64px; }
+}
+
+.section-dark {
+  background: var(--color-navy);
+  color: var(--color-cream);
+}
+
+.section-dark h1,
+.section-dark h2,
+.section-dark h3,
+.section-dark h4 {
+  color: var(--color-cream);
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
